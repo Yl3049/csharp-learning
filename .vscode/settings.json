@@ -1,0 +1,4 @@
+{
+  // 集成终端新开时，直接进入当前练习的项目目录
+  "terminal.integrated.cwd": "${workspaceFolder}/week01/HelloWorld"
+}
