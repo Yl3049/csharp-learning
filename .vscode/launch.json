@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "运行当前练习 (HelloWorld)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/week01/HelloWorld/bin/Debug/net10.0/HelloWorld.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/week01/HelloWorld",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

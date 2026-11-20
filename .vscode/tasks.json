@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "process",
+      "command": "/Users/yangliu/.dotnet/dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/week01/HelloWorld/HelloWorld.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "silent",
+        "close": true,
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
