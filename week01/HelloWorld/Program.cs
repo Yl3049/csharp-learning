@@ -15,10 +15,23 @@ while(running)
     switch (choice)
     {
         case "1":
-            Console.WriteLine("清单是空的");
+            if (products.Count == 0)
+            {
+                Console.WriteLine("清单是空的");
+            }
+            else
+            {
+                for(int i = 0; i < products.Count; i++)
+                {
+                    Console.WriteLine($"{i+1}. {products[i]}");
+                }
+            }
             break;
         case "2":
-            Console.WriteLine("(增加功能待实现)");
+            Console.Write("请输入商品名: ");
+            string name = Console.ReadLine();
+            products.Add(name);
+            Console.WriteLine($"已添加: {name}");
             break;
         case "3":
             Console.WriteLine("(删除功能待实现)");
