@@ -15,7 +15,7 @@ while(running)
     switch (choice)
     {
         case "1":
-            Console.WriteLine("(查看功能待实现)");
+            Console.WriteLine("清单是空的");
             break;
         case "2":
             Console.WriteLine("(增加功能待实现)");
