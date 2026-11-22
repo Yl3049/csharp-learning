@@ -1,16 +1,35 @@
-List<string> cart = new List<string>();
-cart.Add("电脑");
-cart.Add("键盘");
-cart.Add("杯子");
-cart.Add("手机");
-cart.Add("台灯");
+List<string> products = new List<string>();
+bool running = true;
 
-for (int i = 0; i < cart.Count; i++)
+while(running)
 {
-    Console.WriteLine($"{i + 1}. {cart[i]}");
-}
-cart.Remove("杯子");
-for (int i = 0; i < cart.Count; i++)
-{
-    Console.WriteLine($"{i + 1}. {cart[i]}");
+    Console.WriteLine("===== 商品清单 =====");
+    Console.WriteLine("1. 查看清单");
+    Console.WriteLine("2. 增加商品");
+    Console.WriteLine("3. 删除商品");
+    Console.WriteLine("4. 退出"); 
+    Console.Write("请选择(1-4): ");
+
+    string choice = Console.ReadLine();
+
+    switch (choice)
+    {
+        case "1":
+            Console.WriteLine("(查看功能待实现)");
+            break;
+        case "2":
+            Console.WriteLine("(增加功能待实现)");
+            break;
+        case "3":
+            Console.WriteLine("(删除功能待实现)");
+            break;
+        case "4":
+            Console.WriteLine("(再见)");
+            running = false;
+            break;
+        default:
+            Console.WriteLine("无效的选择");
+            break;
+
+    }      
 }
