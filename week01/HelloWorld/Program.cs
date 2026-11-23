@@ -34,7 +34,26 @@ while(running)
             Console.WriteLine($"已添加: {name}");
             break;
         case "3":
-            Console.WriteLine("(删除功能待实现)");
+            if (products.Count == 0)
+            {
+                Console.WriteLine("清单是空的，没有可删除的商品");
+                break;
+            }
+            for(int i = 0; i < products.Count; i++)
+            {
+                Console.WriteLine($"{i+1}. {products[i]}");
+            }
+            Console.Write("请输入要删除的序号: ");
+            int index = int.Parse(Console.ReadLine());
+            if (index < 1 || index > products.Count)
+            {
+                Console.WriteLine("序号不存在");
+            } 
+            else 
+            {
+                products.RemoveAt(index-1);
+                Console.WriteLine("删除成功");
+            }
             break;
         case "4":
             Console.WriteLine("(再见)");
