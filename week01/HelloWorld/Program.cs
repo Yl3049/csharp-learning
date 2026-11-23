@@ -3,7 +3,7 @@ bool running = true;
 
 while(running)
 {
-    Console.WriteLine("===== 商品清单 =====");
+    Console.WriteLine($"===== 商品清单 （共 {products.Count} 件） =====");
     Console.WriteLine("1. 查看清单");
     Console.WriteLine("2. 增加商品");
     Console.WriteLine("3. 删除商品");
@@ -51,12 +51,13 @@ while(running)
             } 
             else 
             {
-                products.RemoveAt(index-1);
-                Console.WriteLine("删除成功");
+                string removed = products[index - 1];
+                products.RemoveAt(index - 1);
+                Console.WriteLine($"已删除：{removed}");
             }
             break;
         case "4":
-            Console.WriteLine("(再见)");
+            Console.WriteLine("再见");
             running = false;
             break;
         default:
