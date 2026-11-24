@@ -1,0 +1,124 @@
+// ============================================================
+// D6 商品清单管理 · 出错点标注版
+// 用途：按默写时的 8 个出错点，把注释标在对应代码上
+// 注意：本文件扩展名为 .cs.txt，不参与编译，仅作对照参考
+// ============================================================
+
+List<string> products = new List<string>();
+// [错 1] 类名首字母必须大写
+//   ❌ list<string>  → CS0246 找不到类型或命名空间名 "list"
+//   ✅ List<string>
+//   规则：类名一律大写开头（List、Console、DateTime、以后自己写的 Product）
+//        但 int / string / decimal / bool 是内置关键字，必须小写
+
+bool running = true;
+// [错 2] 循环开关：用一个 bool 变量控制 while 是否继续
+//   ❌ 常见错误：忘了声明就直接 while (running)，报 CS0103
+//   ✅ 循环前声明为 true（进得去），在需要结束时改成 false（出得来）
+//   三要素：进得去、出得来、改的是判断的那个变量
+
+while (running)
+{
+    // [错 3] 要打印的文字必须用双引号包起来
+    //   ❌ Console.WriteLine(===== 商品清单 =====);   → CS0103 一堆名字不存在
+    //   ✅ 写死的文字用 "..." 包住；如果打印的是变量，直接写变量名、不要引号
+    //   [错 4] $"{ }" 里放的是"能算出一个值的东西"：{products.Count} 是取值，所以要加 {}
+    //          而 "===== 商品清单 （共" 这些字是死文字，不加 {}
+    Console.WriteLine($"===== 商品清单 （共 {products.Count} 件） =====");
+
+    // [错 3] 纯文字，没有变量，所以不加 $、也不需要 {}
+    Console.WriteLine("1. 查看清单");
+    Console.WriteLine("2. 增加商品");
+    Console.WriteLine("3. 删除商品");
+    Console.WriteLine("4. 退出");
+    Console.Write("请选择(1-4): ");
+
+    string choice = Console.ReadLine();
+
+    switch (choice)
+    {
+        case "1":
+            if (products.Count == 0)
+            {
+                Console.WriteLine("清单是空的");
+            }
+            else
+            {
+                for (int i = 0; i < products.Count; i++)
+                {
+                    // [错 4] {i+1} 和 {products[i]} 都是"要算出来的值"，必须放在 {} 里
+                    //   如果写成 $"{i+1}. products[i]" 会原样打印 products[i] 这几个字
+                    Console.WriteLine($"{i + 1}. {products[i]}");
+                }
+            }
+            break;
+
+        case "2":
+            // [错 3] 提示语是写死的文字 → 加引号
+            Console.Write("请输入商品名: ");
+            string name = Console.ReadLine();
+            products.Add(name);
+            // [错 4] 已添加: 是文字（不加 {}），{name} 是变量（要加 {}）
+            Console.WriteLine($"已添加: {name}");
+            break;
+
+        case "3":
+            if (products.Count == 0)
+            {
+                Console.WriteLine("清单是空的，没有可删除的商品");
+                // [错 7] 这个 break 必须在 if 的大括号【里面】
+                //   放在外面 = 空清单时不会提前收手，会继续往下要求用户输入序号
+                //   break 跳出的是 switch，不是 if；if 是条件分支，不是循环
+                break;
+            }
+
+            for (int i = 0; i < products.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {products[i]}");
+            }
+            Console.Write("请输入要删除的序号: ");
+
+            // [错 5] Console.ReadLine() 返回 string，装不进 int，必须显式解析
+            //   ❌ int index = Console.ReadLine();   → CS0029 无法将 string 隐式转换为 int
+            //   ✅ int.Parse(...)
+            //   为什么不能自动转：C# 只对"不会失败且不丢信息"的转换自动处理
+            //   （int → long、int → decimal 会自动）；string → int 可能失败，所以必须自己写
+            //
+            // [错 8] 已知漏洞：这里输入 abc 会抛 FormatException，整个程序崩溃退出
+            //   修法（第 5 周）：int.TryParse(text, out int index) 返回 true/false，不崩
+            int index = int.Parse(Console.ReadLine());
+
+            if (index < 1 || index > products.Count)
+            {
+                Console.WriteLine("序号不存在");
+            }
+            else
+            {
+                string removed = products[index - 1];
+
+                // [错 6] RemoveAt 是【列表的方法】，不是可以下标访问的东西
+                //   ❌ RemoveAt[index - 1];        → CS0103 不存在名称 RemoveAt + CS0201 不是合法语句
+                //   规则：[] 用来取元素（products[0]），() 用来调用方法（products.RemoveAt(0)）
+                products.RemoveAt(index - 1);
+
+                Console.WriteLine($"已删除：{removed}");
+            }
+            break;
+
+        case "4":
+            Console.WriteLine("再见");
+            // [错 7] 顺序：先关开关，再 break
+            //   running = false → 作用于外层 while，让下一轮判断不成立
+            //   break           → 结束当前 switch 分支
+            //   两者作用对象不同，缺一不可：
+            //     只 break 不关开关 → switch 退出后 while 仍成立 → 菜单再次出现，程序停不下来
+            //     只关开关不 break → CS0163 / CS8070：C# 要求每个非空 case 必须明确结束
+            //   而且必须写在 break 前面：break 之后的语句不可达（CS0162），永远不会执行
+            running = false;
+            break;
+
+        default:
+            Console.WriteLine("无效的选择");
+            break;
+    }
+}
