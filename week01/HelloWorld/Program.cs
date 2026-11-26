@@ -9,19 +9,10 @@ while (running)
     switch (choice)
     {
         case "1":
-            if (products.Count == 0)
-            {
-                Console.WriteLine("清单是空的");
-            }
-            else
-            {
-                ShowProducts(products);
-            }
+            ShowAllProducts(products);
             break;
         case "2":
-            string name = AskProductName();
-            products.Add(name);
-            Console.WriteLine($"已添加：{name}");
+            AddProduct(products);
             break;
         case "3":
             DeleteProduct(products);
@@ -35,6 +26,7 @@ while (running)
             break;
     }
 }
+
 void ShowProducts(List<string> products)
 {
     for (int i = 0; i < products.Count; i++)
@@ -52,16 +44,19 @@ void ShowMenu(int count)
     Console.WriteLine("4. 退出");
     Console.Write("请选择(1-4)：");
 }
+
 string AskProductName()
 {
     Console.Write("请输入商品：");
     return Console.ReadLine();
 }
+
 int ReadInt(string prompt)
 {
     Console.Write(prompt);
     return int.Parse(Console.ReadLine());
 }
+
 void DeleteProduct(List<string> products)
 {
     if (products.Count == 0)
@@ -82,4 +77,22 @@ void DeleteProduct(List<string> products)
     string removed = products[number - 1];
     products.RemoveAt(number - 1);
     Console.WriteLine($"已删除：{removed}");
+}
+
+void ShowAllProducts(List<string> products)
+{
+    if (products.Count == 0)
+    {
+        Console.WriteLine("清单是空的");
+        return;
+    }
+
+    ShowProducts(products);
+}
+
+void AddProduct(List<string> products)
+{
+    string name = AskProductName();
+    products.Add(name);
+    Console.WriteLine($"已添加：{name}");
 }
