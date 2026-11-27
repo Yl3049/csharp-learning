@@ -9,7 +9,7 @@ while (running)
     switch (choice)
     {
         case "1":
-            ShowAllProducts(products);
+            ViewProducts(products);
             break;
         case "2":
             AddProduct(products);
@@ -27,7 +27,7 @@ while (running)
     }
 }
 
-void ShowProducts(List<string> products)
+void PrintList(List<string> products)
 {
     for (int i = 0; i < products.Count; i++)
     {
@@ -65,7 +65,7 @@ void DeleteProduct(List<string> products)
         return;
     }
 
-    ShowProducts(products);
+    PrintList(products);
     int number = ReadInt("请输入要删除的商品编号：");
 
     if (number < 1 || number > products.Count)
@@ -79,7 +79,7 @@ void DeleteProduct(List<string> products)
     Console.WriteLine($"已删除：{removed}");
 }
 
-void ShowAllProducts(List<string> products)
+void ViewProducts(List<string> products)
 {
     if (products.Count == 0)
     {
@@ -87,7 +87,7 @@ void ShowAllProducts(List<string> products)
         return;
     }
 
-    ShowProducts(products);
+    PrintList(products);
 }
 
 void AddProduct(List<string> products)

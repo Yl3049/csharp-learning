@@ -10,11 +10,8 @@
         "${workspaceFolder}/week01/HelloWorld/HelloWorld.csproj"
       ],
       "problemMatcher": "$msCompile",
-      "presentation": {
-        "reveal": "silent",
-        "close": true,
-        "panel": "dedicated"
-      }
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "focus": false }
     }
   ]
 }
