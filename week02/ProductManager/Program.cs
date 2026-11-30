@@ -18,9 +18,47 @@ Console.WriteLine($"库存总金额：{total} 元");
 
 class Product
 {
-    public string Name;
-    public decimal Price;
-    public int Stock;
+    private decimal price;
+
+    public decimal Price
+    {
+        get { return price; }
+        set
+        {
+            if (value < 0)
+            {
+                return;
+            }
+            price = value;
+        }
+    }
+    private string name;
+    public string Name
+    {
+        get { return name; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return;
+            }
+            name = value;
+        }
+    }
+
+    private int stock;
+    public int Stock
+    {
+        get { return stock; }
+        set
+        {
+            if (value < 0)
+            {
+                return;
+            }
+            stock = value;
+        }
+    }
 
     public Product(string name, decimal price, int stock)
     {
