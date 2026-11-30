@@ -2,12 +2,12 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "调试 / 运行 HelloWorld",
+      "name": "调试 / 运行 ProductManager",
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",
-      "program": "${workspaceFolder}/week01/HelloWorld/bin/Debug/net10.0/HelloWorld.dll",
-      "cwd": "${workspaceFolder}/week01/HelloWorld",
+      "program": "${workspaceFolder}/week02/ProductManager/bin/Debug/net10.0/ProductManager.dll",
+      "cwd": "${workspaceFolder}/week02/ProductManager",
       "console": "integratedTerminal",
       "stopAtEntry": false
     }

@@ -1,5 +1,5 @@
 {
-  // 集成终端新开时，直接进入当前练习的项目目录
+  // 集成终端新开时，直接进入当前练习的项目目录（第 2 周项目）
   // （字号等个人偏好已移到「用户设置」，全局生效）
-  "terminal.integrated.cwd": "${workspaceFolder}/week01/HelloWorld"
+  "terminal.integrated.cwd": "${workspaceFolder}/week02/ProductManager"
 }

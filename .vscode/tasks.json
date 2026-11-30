@@ -7,7 +7,7 @@
       "command": "/Users/yangliu/.dotnet/dotnet",
       "args": [
         "build",
-        "${workspaceFolder}/week01/HelloWorld/HelloWorld.csproj"
+        "${workspaceFolder}/week02/ProductManager/ProductManager.csproj"
       ],
       "problemMatcher": "$msCompile",
       "group": { "kind": "build", "isDefault": true },

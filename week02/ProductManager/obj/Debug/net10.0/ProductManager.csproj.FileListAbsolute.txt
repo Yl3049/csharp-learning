@@ -1,0 +1,15 @@
+/Users/yangliu/code/csharp-learning/week02/ProductManager/bin/Debug/net10.0/ProductManager
+/Users/yangliu/code/csharp-learning/week02/ProductManager/bin/Debug/net10.0/ProductManager.deps.json
+/Users/yangliu/code/csharp-learning/week02/ProductManager/bin/Debug/net10.0/ProductManager.runtimeconfig.json
+/Users/yangliu/code/csharp-learning/week02/ProductManager/bin/Debug/net10.0/ProductManager.dll
+/Users/yangliu/code/csharp-learning/week02/ProductManager/bin/Debug/net10.0/ProductManager.pdb
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ProductManager.GeneratedMSBuildEditorConfig.editorconfig
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ProductManager.AssemblyInfoInputs.cache
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ProductManager.AssemblyInfo.cs
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ProductManager.csproj.CoreCompileInputs.cache
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ProductManager.sourcelink.json
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ProductManager.dll
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/refint/ProductManager.dll
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ProductManager.pdb
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ProductManager.genruntimeconfig.cache
+/Users/yangliu/code/csharp-learning/week02/ProductManager/obj/Debug/net10.0/ref/ProductManager.dll
