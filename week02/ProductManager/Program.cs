@@ -1,11 +1,13 @@
 ﻿using System.Net.Http.Headers;
+using System.Reflection.Metadata.Ecma335;
+using System.Runtime.CompilerServices;
 
 List<Product> products = new List<Product>();
 
 products.Add(new Product("苹果", 12.5m, 10));
 products.Add(new Product("香蕉", 8m, 25));
 products.Add(new FoodProduct("面包", 15m, 5, new DateTime(2026, 12, 20)));
-products.Add(new DrinkProduct("可乐", 3.5m, 100, 330));
+products.Add(new DrinkProduct("可乐", 3.5m, 100,330));
 
 foreach (Product p in products)
 {
@@ -28,7 +30,6 @@ foreach (Product p in products)
 {
     total += p.Price * p.Stock;
 }
-
 Console.WriteLine($"库存总金额：{total} 元");
 
 class Product
@@ -49,11 +50,11 @@ class Product
             }
             price = value;
         }
-    }
 
+    }
     private string name = "";
 
-    public string Name
+    public String Name
     {
         get
         {
@@ -70,6 +71,7 @@ class Product
     }
 
     private int stock;
+
     public int Stock
     {
         get
@@ -78,7 +80,7 @@ class Product
         }
         set
         {
-            if (value < 0)
+            if (value <= 0)
             {
                 return;
             }
@@ -142,9 +144,8 @@ class DrinkProduct : Product
     }
 
     public DrinkProduct(string name, decimal price, int stock, int volume)
-        : base(name, price, stock)
+        :base(name, price, stock)
     {
         Volume = volume;
     }
-
 }
